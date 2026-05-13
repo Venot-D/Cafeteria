@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee System Pro - Acceso Restringido</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="login-container">
+        <div class="login-box">
+            <div class="icon">🔒</div>
+            <h1>Coffee Admin</h1>
+            <p>Sistema de Gestión de Producción</p>
+            
+            <div class="login-fields">
+                <input type="text" id="username" placeholder="Usuario">
+                <input type="password" id="password" placeholder="Contraseña">
+                <button onclick="validarLogin()">Entrar al Sistema</button>
+                <p id="error-login" style="color: #ff5252; display: none; margin-top: 10px; font-weight: bold;">
+                    ⚠️ Credenciales inválidas
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+    <header style="position: relative;">
+        <h1>☕ Coffee Production System</h1>
+        <p>Control de Inventarios y Análisis de Rentabilidad</p>
+        <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+    </header>
+
+        <main class="container">
+            
+            <h2 class="section-title">🛒 Menú de Ventas</h2>
+            <section class="menu-section">
+                <div class="card" onclick="preparar('espresso')">
+                    <div class="icon">☕</div>
+                    <h3>Espresso</h3>
+                    <p>Intenso y puro</p>
+                    <span class="price">$2.50</span>
+                    <button>Ordenar</button>
+                </div>
+                <div class="card" onclick="preparar('americano')">
+                    <div class="icon">☕</div>
+                    <h3>Americano</h3>
+                    <p>Café con agua</p>
+                    <span class="price">$3.00</span>
+                    <button>Ordenar</button>
+                </div>
+                <div class="card" onclick="preparar('latte')">
+                    <div class="icon">🥛</div>
+                    <h3>Latte</h3>
+                    <p>Con mucha leche</p>
+                    <span class="price">$4.50</span>
+                    <button>Ordenar</button>
+                </div>
+                <div class="card" onclick="preparar('capuccino')">
+                    <div class="icon">☁️</div>
+                    <h3>Capuccino</h3>
+                    <p>Equilibrado y espuma</p>
+                    <span class="price">$4.00</span>
+                    <button>Ordenar</button>
+                </div>
+            </section>
+
+            <hr>
+
+            <section class="admin-section">
+                <h2>🚚 Recepción de Materia Prima</h2>
+                <div class="input-group">
+                    <div class="field">
+                        <label>Café (g)</label>
+                        <input type="number" id="input-cafe" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Agua (ml)</label>
+                        <input type="number" id="input-agua" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Leche (ml)</label>
+                        <input type="number" id="input-leche" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Azúcar (g)</label>
+                        <input type="number" id="input-azucar" placeholder="0">
+                    </div>
+                    <button onclick="cargarInventario()" class="btn-add">Actualizar Stock</button>
+                </div>
+            </section>
+
+            <section class="inventory-section">
+                <h2>📊 Dashboard de Producción</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <small>CAFÉ</small>
+                        <div><span id="inv-cafe">0</span>g</div>
+                    </div>
+                    <div class="stat-item">
+                        <small>AGUA</small>
+                        <div><span id="inv-agua">0</span>ml</div>
+                    </div>
+                    <div class="stat-item">
+                        <small>LECHE</small>
+                        <div><span id="inv-leche">0</span>ml</div>
+                    </div>
+                    <div class="stat-item">
+                        <small>AZÚCAR</small>
+                        <div><span id="inv-azucar">0</span>g</div>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-item">
+                        <p>Ventas Realizadas</p>
+                        <h3 id="total-ventas">0</h3>
+                    </div>
+                    <div class="summary-item">
+                        <p>Utilidad Estimada</p>
+                        <h3 id="utilidad-total">$0.00</h3>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button onclick="exportarExcel()" class="btn-excel">
+                    📥 Descargar Auditoría Completa (Excel)
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
